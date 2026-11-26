@@ -129,7 +129,7 @@ personal/self-hosted setup like this, that's usually fine.
 
 ## Setup steps
 
-1. Clone/download this repo and import `Instagram_Reels_Automation_with_overlay.json` into
+1. Clone/download this repo and import `My workflow 13.json` into
    n8n (**Workflows → Import from File**).
 2. Install any missing community nodes (`@n8n/n8n-nodes-langchain`, your ComfyUI node).
 3. Create the credentials listed above in n8n and re-map each node to use them.
