@@ -6,7 +6,7 @@ LTX-Video via ComfyUI, overlaid with a ticker/branding using FFmpeg, and publish
 to **Instagram** (and Facebook) via the Graph API, with a **Telegram human-approval gate**
 before publishing.
 
-> Repo: https://github.com/pintukandara/n8n-workflows
+> Repo: https://github.com/pintukandara/News-Anchor-Automation
 
 ---
 
@@ -82,13 +82,12 @@ before publishing.
 
 ### 4. Credentials to configure in n8n
 Set these up under **n8n → Credentials** before importing the workflow, then re-map each
-node to your own credential (the JSON references credential IDs from the original author's
-instance, which won't exist in yours):
+node to your own credential. The public export intentionally omits instance-specific credential IDs and names:
 
 | Credential type       | Used by nodes                                                   | Needed for |
 |------------------------|------------------------------------------------------------------|------------|
-| Google Gemini (PaLM) API | `Analyze an image`, `Message a model`, `Google Gemini Chat Model1` | Reading newspaper images, script reframing, prompt-generation agent |
-| Telegram API           | `Send message and wait for response(1)`, `Notify - Image Analysis Error`, `Notify - Article Pipeline Error` | Human approval gates + error alerts |
+| Google Gemini (PaLM) API | `Analyze an image`, `Message a model`, `Google Gemini Chat Model1`, `Google Gemini Chat Model` | Reading newspaper images, script reframing, prompt-generation agent |
+| Telegram API           | `Send message and wait for response`, `Send message and wait for response1`, `Notify - Image Analysis Error`, `Notify - Article Pipeline Error` | Human approval gates + error alerts |
 | ComfyUI                | `ComfyUI1`                                                        | Sending the prompt & receiving the rendered video |
 | Cloudinary API         | `Upload an asset from file data`                                  | Hosting the final video and getting a public URL |
 | Facebook Graph API     | `Facebook Graph API2`, `Facebook Graph API3`                     | Creating the media container & publishing to Instagram (requires a Facebook Page linked to an Instagram Business/Creator account, and an app with `instagram_content_publish` / relevant Graph API permissions) |
@@ -96,17 +95,18 @@ instance, which won't exist in yours):
 ### 5. Environment variables (`.env`)
 Secrets (Gemini API key, Telegram bot token, Cloudinary key/secret, Facebook Graph API
 token, ComfyUI auth) live in **n8n's own encrypted Credentials store** — they are never
-written into the workflow JSON, so there's nothing to move for those.
+included in the sanitized workflow JSON. Create and select your own credentials after import.
 
-The two non-secret but instance-specific IDs that *were* hard-coded in the JSON have been
-parameterized to read from environment variables instead:
+The two instance-specific account identifiers are read from environment variables:
 
 - `TELEGRAM_CHAT_ID` — used by all Telegram nodes (approval prompts + error alerts)
 - `IG_BUSINESS_ACCOUNT_ID` — used by the Facebook Graph API nodes (`node` parameter)
 
 Copy `.env.example` to `.env`, fill in your values, and load it into your n8n
 container/process (e.g. via `docker-compose --env-file .env` or your compose file's
-`env_file:` directive). You also need to set:
+`env_file:` directive). If your trusted, self-hosted instance blocks `$env` access and you choose to use these expressions, consult your n8n configuration and security requirements before permitting environment-variable access. Alternatively, configure your own account IDs directly in the imported local workflow and never commit that configured export.
+
+For a trusted instance where you deliberately allow environment expressions, the relevant setting is:
 
 ```
 N8N_BLOCK_ENV_ACCESS_IN_NODE=false
@@ -114,12 +114,11 @@ N8N_BLOCK_ENV_ACCESS_IN_NODE=false
 
 n8n blocks node expressions from reading `$env` by default as a security measure (so that
 anyone with workflow-edit access can't read your host's environment variables). Only set
-this to `false` on an instance where you trust everyone who can edit workflows — for a
-personal/self-hosted setup like this, that's usually fine.
+this to `false` on an instance where you trust everyone who can edit workflows. Do not disable this protection on a shared or untrusted instance.
 
 ### 6. Other things you'll need to update after importing
-- **Credential IDs/names** — n8n will show these as broken until you re-select your own
-  credentials in each node listed above.
+- **Credentials** — the export does not contain credential references. Select your own credentials in each node listed above.
+- **Workflow and webhook metadata** — the export is inactive and omits instance-specific webhook IDs, workflow/version IDs, and pinned execution data. Check that your installed n8n version assigns webhook URLs when importing; re-create the form/approval webhook nodes if required, and secure or regenerate exposed live webhook endpoints before activation.
 - **ComfyUI prompt/workflow JSON** inside the `ComfyUI1` node — confirm it matches your
   ComfyUI workflow (model name, node IDs) if you're not using an identical ComfyUI setup.
 - **Local file paths** (`/media/reel-processing/...`, font path) — adjust to match your
@@ -136,11 +135,9 @@ personal/self-hosted setup like this, that's usually fine.
 4. Make sure FFmpeg is installed and the font path + `/media/reel-processing/` directory
    exist and are writable in your n8n environment.
 5. Confirm ComfyUI is running, reachable from n8n, and has the LTX-Video model loaded.
-6. Copy `.env.example` to `.env`, fill in `TELEGRAM_CHAT_ID` and `IG_BUSINESS_ACCOUNT_ID`,
-   set `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`, and load the file into your n8n
-   container/process.
+6. Copy `.env.example` to `.env`, fill in `TELEGRAM_CHAT_ID` and `IG_BUSINESS_ACCOUNT_ID`, and load the file into your n8n container/process. If environment access is blocked, follow the security guidance above or configure IDs only in your local imported workflow.
 7. Restart n8n so it picks up the new environment variables.
-8. Activate the workflow and test it by submitting 1 image through the form trigger first,
+8. Verify the webhook URLs and credentials in your inactive imported workflow, then activate it and test by submitting 1 image through the form trigger first,
    approving each Telegram prompt, and confirming a Reel gets created end-to-end before
    scaling up to full batches.
 
