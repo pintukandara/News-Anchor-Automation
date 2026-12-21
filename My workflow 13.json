@@ -21,8 +21,7 @@
         1712
       ],
       "id": "86ef3f96-4391-461c-9e1b-1e7e1a4c97be",
-      "name": "On form submission",
-      "webhookId": "edb0d542-c8cf-4858-8448-3df41971d20f"
+      "name": "On form submission"
     },
     {
       "parameters": {
@@ -51,12 +50,6 @@
       "retryOnFail": true,
       "waitBetweenTries": 5000,
       "maxTries": 3,
-      "credentials": {
-        "googlePalmApi": {
-          "id": "J6uq2TJeWfU443uH",
-          "name": "PintuKandara94"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
@@ -163,13 +156,7 @@
         768
       ],
       "id": "93b9ee3d-b57a-4b98-abdb-f666d9c000e8",
-      "name": "Google Gemini Chat Model1",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "J6uq2TJeWfU443uH",
-          "name": "PintuKandara94"
-        }
-      }
+      "name": "Google Gemini Chat Model1"
     },
     {
       "parameters": {
@@ -215,12 +202,6 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
-      "credentials": {
-        "googlePalmApi": {
-          "id": "Q6l72BjnKkz93QnO",
-          "name": "Google Gemini"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
@@ -260,8 +241,7 @@
         800
       ],
       "id": "22d91c46-a42f-427c-aea8-b2c38f1f9cdc",
-      "name": "Wait",
-      "webhookId": "ab6326be-06fe-4e87-9032-6ee4a845aad5"
+      "name": "Wait"
     },
     {
       "parameters": {
@@ -282,12 +262,6 @@
       "waitBetweenTries": 5000,
       "alwaysOutputData": true,
       "executeOnce": false,
-      "credentials": {
-        "comfyUIApi": {
-          "id": "r89MkjpTCFeQTjAN",
-          "name": "ComfyUI account"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
@@ -341,7 +315,7 @@
     {
       "parameters": {
         "operation": "sendAndWait",
-        "chatId": "5845124726",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "message": "=Hii, your video is ready and uploaded to cloud please verify it and response quickly\nhere is link for the video :\n {{ $json.url }}",
         "approvalOptions": {
           "values": {
@@ -358,16 +332,9 @@
       ],
       "id": "f96fe04e-3a01-462d-bf56-83b20c198d97",
       "name": "Send message and wait for response1",
-      "webhookId": "19e1fa47-0759-435a-9783-a1215332e9b7",
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "telegramApi": {
-          "id": "fZvMgGekTMumwO0B",
-          "name": "Telegram account 3"
-        }
-      }
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
@@ -407,7 +374,7 @@
       "parameters": {
         "httpRequestMethod": "POST",
         "graphApiVersion": "v23.0",
-        "node": "17841416376058313",
+        "node": "={{ $env.IG_BUSINESS_ACCOUNT_ID }}",
         "edge": "media",
         "options": {
           "queryParameters": {
@@ -439,19 +406,13 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
-      "credentials": {
-        "facebookGraphApi": {
-          "id": "3ZceJpWxXPUVEpY3",
-          "name": "Facebook Graph account"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
       "parameters": {
         "httpRequestMethod": "POST",
         "graphApiVersion": "v23.0",
-        "node": "17841416376058313",
+        "node": "={{ $env.IG_BUSINESS_ACCOUNT_ID }}",
         "edge": "media_publish",
         "options": {
           "queryParameters": {
@@ -475,12 +436,6 @@
       "retryOnFail": true,
       "waitBetweenTries": 5000,
       "maxTries": 3,
-      "credentials": {
-        "facebookGraphApi": {
-          "id": "3ZceJpWxXPUVEpY3",
-          "name": "Facebook Graph account"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
@@ -502,12 +457,6 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
-      "credentials": {
-        "cloudinaryApi": {
-          "id": "EIj4p8Xk2eFx0eAF",
-          "name": "Cloudinary account"
-        }
-      },
       "onError": "continueErrorOutput"
     },
     {
@@ -521,8 +470,7 @@
         144
       ],
       "id": "9673f833-f2bb-4491-89b2-57478d05eb49",
-      "name": "Wait1",
-      "webhookId": "c3ab3441-3042-45b1-a3a4-6f21158ec729"
+      "name": "Wait1"
     },
     {
       "parameters": {},
@@ -533,12 +481,11 @@
         528
       ],
       "id": "cb1355c3-c7fd-4e2d-bae1-2f40d2b01af0",
-      "name": "Wait2",
-      "webhookId": "ad69f523-41f5-4351-87b7-475c98c9555e"
+      "name": "Wait2"
     },
     {
       "parameters": {
-        "chatId": "5845124726",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "=⚠️ Image analysis failed for one page (image_number: {{ $json.image_number ?? 'unknown' }}).\nError: {{ $json.error?.message || JSON.stringify($json).slice(0,300) }}\n\nThis page was skipped. The other pages continue processing normally — no action needed unless every page fails.",
         "additionalFields": {}
       },
@@ -549,18 +496,11 @@
         1808
       ],
       "id": "bb331eec-4712-4214-a350-eea3904cbffc",
-      "name": "Notify - Image Analysis Error",
-      "webhookId": "1ea80d63-4942-4529-b3b2-3236b2e12036",
-      "credentials": {
-        "telegramApi": {
-          "id": "fZvMgGekTMumwO0B",
-          "name": "Telegram account 3"
-        }
-      }
+      "name": "Notify - Image Analysis Error"
     },
     {
       "parameters": {
-        "chatId": "5845124726",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "=🛑 Error while processing article: \"{{ $json.title || $json.results?.[0]?.title || 'unknown title' }}\"\nFailed node output: {{ $json.error?.message || JSON.stringify($json).slice(0,300) }}\n\nThis article was skipped and the pipeline is continuing with the next one. Check the n8n execution log to reprocess it manually if needed.",
         "additionalFields": {}
       },
@@ -571,14 +511,7 @@
         768
       ],
       "id": "186b0a67-1214-42c8-b4d5-3e3e25c4ba31",
-      "name": "Notify - Article Pipeline Error",
-      "webhookId": "8f8368e0-055b-4540-82e3-6d7c9332bb6d",
-      "credentials": {
-        "telegramApi": {
-          "id": "fZvMgGekTMumwO0B",
-          "name": "Telegram account 3"
-        }
-      }
+      "name": "Notify - Article Pipeline Error"
     },
     {
       "parameters": {
@@ -680,13 +613,7 @@
         528
       ],
       "id": "adeb5b3a-b2ee-463d-a387-870078e17468",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "Q6l72BjnKkz93QnO",
-          "name": "Google Gemini"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
@@ -713,13 +640,12 @@
         1712
       ],
       "id": "f758c7ab-49b5-4814-a345-ab3cd756ede0",
-      "name": "Wait Before Gemini (Image)",
-      "webhookId": "b2c3d4e5-f6a7-4890-b1c2-d3e4f5a6b7c8"
+      "name": "Wait Before Gemini (Image)"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "chatId": "5845124726",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "message": "=📰 {{ $json.results?.[0]?.title || 'Untitled' }}\n\n🎬 Hindi Script:\n{{ $json.results?.[0]?.reframed_script_hindi || '' }}\n\n🌐 English Script:\n{{ $json.results?.[0]?.reframed_script_english || '' }}\n\n📊 Deviation: {{ $json.results?.[0]?.deviation_percent ?? 0 }}%\n➕ Facts added: {{ ($json.results?.[0]?.facts_added || []).length ? $json.results[0].facts_added.join(', ') : 'None' }}\n➖ Facts removed: {{ ($json.results?.[0]?.facts_removed || []).length ? $json.results[0].facts_removed.join(', ') : 'None' }}",
         "approvalOptions": {
           "values": {
@@ -736,59 +662,12 @@
       ],
       "id": "eb43f4b1-779b-475e-abcc-eb1dca31a5c2",
       "name": "Send message and wait for response",
-      "webhookId": "3b3fd129-87db-4dcf-8780-d0cf87bdcd22",
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "telegramApi": {
-          "id": "fZvMgGekTMumwO0B",
-          "name": "Telegram account 3"
-        }
-      }
+      "waitBetweenTries": 5000
     }
   ],
-  "pinData": {
-    "Analyze an image": [
-      {
-        "json": {
-          "candidates": [
-            {
-              "content": {
-                "parts": [
-                  {
-                    "text": "```json\n{\n\"total_articles\": 9,\n\"overall_summary_hindi\": \"आज के समाचारों में बार काउंसिल ऑफ इंडिया ने NALSAR के छात्रों पर लगाए गए नामांकन प्रतिबंध को वापस ले लिया, जो CJI के निमंत्रण विवाद से जुड़ा था। मुज़फ्फरनगर में हत्या के 4 दोषियों को मौत की सज़ा सुनाई गई, जबकि बागपत में एक मंदिर परिसर से दो दोस्तों के शव बरामद हुए और महंत पर हत्या का आरोप लगा। संसद का मॉनसून सत्र सरकार और विपक्ष के टकराव के कारण अधिकांशतः बाधित रहा, जिसमें प्रश्नकाल और शून्यकाल नहीं हो पाए। उत्तराखंड के चमोली में एक निर्माणाधीन टनल में पानी और मलबा भरने से 16 मज़दूरों को बचाया गया, जबकि कुछ अभी भी फंसे हुए हैं। सुप्रीम कोर्ट ने FSSAI को पैकेटबंद खाद्य पदार्थों पर चेतावनी लेबल लगाने के मामले में फटकार लगाई, यह सवाल उठाते हुए कि क्या वे बच्चों के स्वास्थ्य को लेकर गंभीर नहीं हैं। इसके अतिरिक्त, कोंडली ब्रिज का उद्घाटन किया गया और स्वतंत्रता दिवस पर दिल्ली मेट्रो सेवाओं और पार्किंग प्रतिबंधों से संबंधित घोषणाएं भी थीं।\",\n\"overall_summary_english\": \"Today's news highlights include the Bar Council of India revoking its enrollment ban on NALSAR students, stemming from a CJI invitation controversy. In Muzaffarnagar, four individuals received death sentences for murder, while in Baghpat, two friends' bodies were found buried in a temple, with the Mahant accused of their murder. The Monsoon Session of Parliament was largely unproductive due to government-opposition clashes, lacking both Question Hour and Zero Hour. In Chamoli, Uttarakhand, 16 workers were rescued from a flooded tunnel, with more still trapped. The Supreme Court admonished FSSAI over its delay in implementing warning labels on packaged foods, questioning its commitment to children's health. Additionally, the Kondli Bridge was inaugurated, and announcements regarding Delhi Metro services and parking restrictions for Independence Day were made.\",\n\"articles\": [\n{\n\"article_title\": \"CJI न्योता विवादः बार काउंसिल ने NALSAR के स्टूडेंट्स पर रोक के मामले में लिया यू-टर्न\",\n\"article_title_english\": \"BCI U-turns on ban on NALSAR students after CJI invite controversy\",\n\"hindi_summary\": \"बार काउंसिल ऑफ इंडिया (BCI) ने NALSAR यूनिवर्सिटी ऑफ लॉ के 2026 बैच के सभी लॉ ग्रैजुएट्स के वकील के रूप में नामांकन पर लगी रोक वापस ले ली है। यह रोक चीफ जस्टिस ऑफ इंडिया सूर्यकांत को यूनिवर्सिटी के कन्वोकेशन में बुलाने का छात्रों द्वारा विरोध किए जाने के बाद लगाई गई थी। पहले BCI अध्यक्ष ने सभी राज्य बार काउंसिल को अगले आदेश तक NALSAR के छात्रों का नामांकन न करने का निर्देश दिया था। व्यापक आलोचना के बाद, BCI ने कुछ ही घंटों में अपना फैसला वापस ले लिया और कहा कि ज्यादातर छात्र निर्दोष हैं, उन्हें बिना भूमिका के सज़ा नहीं दी जा सकती।\",\n\"english_summary\": \"The Bar Council of India (BCI) has revoked its ban on the enrollment of NALSAR University of Law's 2026 batch graduates as lawyers. The ban was initially imposed after some students protested against inviting Chief Justice of India Suryakant to the university's convocation. The BCI chairman had previously instructed all state bar councils not to enroll these students until further notice. Following widespread criticism, the BCI reversed its decision within hours, stating that most NALSAR students are innocent and should not be punished without cause.\",\n\"article_category\": \"National Importance\"\n},\n{\n\"article_title\": \"कोंडली ब्रिज पर घटेगा ट्रैफिक, CM ने पुल का किया लोकार्पण\",\n\"article_title_english\": \"CM inaugurates Kondli Bridge to ease traffic congestion\",\n\"hindi_summary\": \"मुख्यमंत्री ने कोंडली ब्रिज का लोकार्पण किया है। इस पुल के उद्घाटन से क्षेत्र में ट्रैफिक कम होने की उम्मीद है। यह नई परियोजना यातायात को सुगम बनाने में मदद करेगी और लोगों को यात्रा में आसानी होगी।\",\n\"english_summary\": \"The Chief Minister has inaugurated the Kondli Bridge. This new bridge is expected to reduce traffic congestion in the area. The project aims to facilitate smoother travel and ease daily commutes for residents.\",\n\"article_category\": \"National Importance\"\n},\n{\n\"article_title\": \"मुज़फ्फरनगर में हत्या के 4 दोषियों को मौत की सज़ा\",\n\"article_title_english\": \"Four convicted of murder sentenced to death in Muzaffarnagar\",\n\"hindi_summary\": \"मुज़फ्फरनगर की एक अदालत ने हत्या के 12 साल पुराने मामले में चार लोगों को मौत की सज़ा सुनायी है। 14 जुलाई 2014 को शामली जिले के कांधला थाना इलाके के भभिसा गांव में पुरानी रंजिश के चलते रामवीर, राजीव, राहुल और हरेंद्र कुमार ने पवन कुमार की गोली मारकर हत्या कर दी थी। अदालत ने दोषियों पर 1 लाख 70 हजार रुपये का जुर्माना भी लगाया है।\",\n\"english_summary\": \"A Muzaffarnagar court has sentenced four individuals to death in a 12-year-old murder case. Ramveer, Rajiv, Rahul, and Harendra Kumar were found guilty of shooting Pawan Kumar to death on July 14, 2014, in Shamli district due to old enmity. The court also imposed a fine of Rs 1.70 lakh on the convicts.\",\n\"article_category\": \"Crime\"\n},\n{\n\"article_title\": \"दो दोस्तों की हत्या, शव मंदिर में दबाए, महंत पर आरोप\",\n\"article_title_english\": \"Two friends murdered, bodies buried in temple; Mahant accused\",\n\"hindi_summary\": \"बागपत जिले के चांदीनगर थाना इलाके के सिगोली तगा गांव में दो दोस्तों, अंकित (25) और इसरार (32) की हत्या कर शव मंदिर परिसर में दफना दिए गए। आरोप मंदिर के महंत नरेश नाथ पर है, जो फरार है। शवों को छिपाने के लिए मंदिर परिसर में टाइल्स लगवाई गई थीं। पुलिस ने खुदाई कर दोनों शव बरामद किए हैं और महंत के दो शिष्यों कृष्ण यादव और उज्ज्वल को गिरफ्तार कर लिया है।\",\n\"english_summary\": \"In Singoli Taga village, Baghpat district, two friends, Ankit (25) and Israar (32), were murdered and their bodies were buried within a temple premises. The Mahant (priest) Naresh Nath is accused of the crime and is currently absconding. Tiles were installed over the burial site to conceal the bodies. Police have exhumed both bodies and arrested two of the Mahant's disciples, Krishna Yadav and Ujjwal.\",\n\"article_category\": \"Crime\"\n},\n{\n\"article_title\": \"मॉनसून सत्र धुला, न तो प्रश्न और न शून्य काल\",\n\"article_title_english\": \"Monsoon Session washed out, no Question Hour or Zero Hour\",\n\"hindi_summary\": \"संसद का मॉनसून सत्र, जो 22 जुलाई से 13 अगस्त तक चला, सरकार और विपक्ष के टकराव के कारण अधिकांशतः बाधित रहा। संसदीय कार्य मंत्री किरेन रिजिजू ने बताया कि लोकसभा की उत्पादकता 19% और राज्यसभा की 39% रही। सत्र की शुरुआत छात्रों के संसद मार्च और उस पर हुई पुलिस कार्रवाई के मुद्दे पर हुई, जिससे लगातार गतिरोध बना रहा। पहली बार संसद में पूरा वंदे मातरम् गाया गया और इसे लेकर नया कानून भी बना है।\",\n\"english_summary\": \"The Monsoon Session of Parliament, held from July 22 to August 13, was largely overshadowed by confrontations between the government and the opposition. Parliamentary Affairs Minister Kiren Rijiju reported that Lok Sabha's productivity was 19% and Rajya Sabha's 39%. The session began with heated debates over a student protest and subsequent police action, leading to persistent deadlocks. Notably, the full 'Vande Mataram' was sung in Parliament for the first time, and a new law related to it was passed.\",\n\"article_category\": \"National Importance\"\n},\n{\n\"article_title\": \"चमोली की टनल में अचानक भरा पानी और मलबा, 16 मज़दूर बचाए\",\n\"article_title_english\": \"Sudden water and debris flood Chamoli tunnel, 16 workers rescued\",\n\"hindi_summary\": \"उत्तराखंड के चमोली जिले में पीपलकोटी की THDC टनल में गुरुवार शाम अचानक भूस्खलन के कारण पानी और मलबा भर गया। इस घटना में 20-22 मजदूर फंस गए थे, जिनमें से 16 को सुरक्षित निकाल लिया गया है। अभी भी तीन मजदूरों के फंसे होने की आशंका है और बचाव अभियान जारी है। NDRF और UKSDRF की टीमें मौके पर मौजूद हैं, और मुख्यमंत्री पुष्कर सिंह धामी ने फंसे सभी मजदूरों को सुरक्षित निकालने को प्राथमिकता बताया है।\",\n\"english_summary\": \"A tunnel under construction at Pipalkoti (THDC) in Chamoli district, Uttarakhand, was suddenly flooded with water and debris on Thursday evening due to a landslide. Initially, 20-22 workers were trapped, with 16 successfully rescued. Three workers are still feared trapped, and rescue operations are ongoing. NDRF and UKSDRF teams have been deployed to the site, and Chief Minister Pushkar Singh Dhami emphasized the priority of safely evacuating all trapped workers.\",\n\"article_category\": \"Disaster\"\n},\n{\n\"article_title\": \"कोर्ट बनाम FSSAI सुप्रीम कोर्ट ने फटकार लगाई, कहा- क्या आप नहीं चाहते कि बच्चे स्वस्थ रहें\",\n\"article_title_english\": \"Supreme Court slams FSSAI, asks 'Don't you want children to be healthy?' regarding warning labels on packaged food\",\n\"hindi_summary\": \"सुप्रीम कोर्ट ने पैकेट बंद खाने के वॉर्निंग लेबल पर फूड सेफ्टी एंड स्टैंडर्ड्स अथॉरिटी (FSSAI) को आखिरी चेतावनी दी है। कोर्ट ने FSSAI के नमकीन, बिस्किट और चिप्स जैसे उत्पादों पर ज्यादा चीनी, नमक और फैट की चेतावनी देने वाले लेबल लगाने पर फैसला न ले पाने पर नाराजगी जताई। कोर्ट ने कहा कि अगर FSSAI फैसला नहीं लेगा तो वह खुद आदेश जारी करेगा और सवाल किया कि क्या वह फूड इंडस्ट्री के दबाव में काम कर रहा है। कोर्ट ने FSSAI को अपने फैसले पर दोबारा सोचने के लिए दो हफ्ते का वक्त दिया है।\",\n\"english_summary\": \"The Supreme Court has issued a final warning to the Food Safety and Standards Authority of India (FSSAI) regarding mandatory warning labels on packaged food. The court expressed dissatisfaction that FSSAI has not yet decided on placing warning labels for high sugar, salt, and fat content on products like namkeen, biscuits, and chips. The Supreme Court stated it would issue its own order if FSSAI fails to decide, questioning if the authority was working under pressure from the food industry. FSSAI has been given two weeks to reconsider its decision.\",\n\"article_category\": \"National Importance\"\n},\n{\n\"article_title\": \"15 अगस्त पर तड़के 4 बजे से शुरू होगी मेट्रो\",\n\"article_title_english\": \"Metro services to start from 4 AM on August 15\",\n\"hindi_summary\": \"स्वतंत्रता दिवस के अवसर पर, दिल्ली मेट्रो की सभी लाइनों पर मेट्रो सेवा तड़के 4 बजे से शुरू हो जाएगी। यह विशेष व्यवस्था 15 अगस्त को यात्रियों की सुविधा के लिए की गई है।\",\n\"english_summary\": \"On the occasion of Independence Day, Delhi Metro services will commence from 4 AM on all lines. This special arrangement has been made to facilitate commuters on August 15.\",\n\"article_category\": \"Sensational\"\n},\n{\n\"article_title\": \"सुरक्षा की वजह से दो दिन तक पार्किंग बंद\",\n\"article_title_english\": \"Parking closed for two days due to security reasons\",\n\"hindi_summary\": \"स्वतंत्रता दिवस के मद्देनजर सुरक्षा कारणों से नई दिल्ली, पुरानी दिल्ली, आनंद विहार समेत सभी रेलवे स्टेशनों पर अलर्ट जारी किया गया है। 14 और 15 अगस्त को इन स्थानों पर पार्किंग बंद रहेगी। यह कदम सुरक्षा व्यवस्था को मजबूत करने के लिए उठाया गया है।\",\n\"english_summary\": \"Due to Independence Day security concerns, an alert has been issued for all railway stations, including New Delhi, Old Delhi, and Anand Vihar. Parking facilities at these locations will remain closed on August 14 and 15. This measure is taken to enhance security arrangements.\",\n\"article_category\": \"Sensational\"\n}\n]\n}\n```"
-                  }
-                ],
-                "role": "model"
-              },
-              "finishReason": "STOP",
-              "index": 0
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 907,
-            "candidatesTokenCount": 2681,
-            "totalTokenCount": 5418,
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 649
-              },
-              {
-                "modality": "DOCUMENT",
-                "tokenCount": 258
-              }
-            ],
-            "thoughtsTokenCount": 1830,
-            "serviceTier": "standard"
-          },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "77h-aoD2FNi3juMPhuDlkA0"
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "connections": {
     "On form submission": {
       "main": [
@@ -1257,17 +1136,12 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "0101a0d9-2569-4802-8f2a-f3a28180100c",
-  "meta": {
-    "instanceId": "be9b3cae6755855fb385192e0d9c1929f14b9ad43d71998f971d6a1229710d0b"
-  },
   "nodeGroups": [],
-  "id": "WgV8Jez879kSivsQcAelm",
   "tags": []
 }
